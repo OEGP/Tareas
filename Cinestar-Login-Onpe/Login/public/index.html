@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario Multi-Pantalla Animado</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.0.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.0.2/firebase-auth-compat.js"></script>
+
+  <!-- Ionicons -->
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+
+  <section>
+    <div class="login-box">
+
+      <!-- Formulario: Iniciar sesión -->
+      <form class="form active login-form">
+        <h2>Iniciar sesión</h2>
+
+        <div class="input-box">
+          <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+          <input type="email" id="correo" required>
+          <label>Correo electrónico</label>
+        </div>
+
+        <div class="input-box">
+          <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+          <input type="password" id="contraseña" required>
+          <label>Contraseña</label>
+        </div>
+
+        <div class="remember-forgot">
+          <label><input type="checkbox"> Recordar</label>
+          <a href="#" onclick="showForm('recover')">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button type="submit" id="InicioSesion">Iniciar sesión</button>
+
+        <div class="social-links">
+          <button class="button" id="loginG"><ion-icon name="logo-google"></ion-icon></button>
+          <button class="button" id="loginFB"><ion-icon name="logo-facebook"></ion-icon></button>
+          <button class="button" id="loginGH"><ion-icon name="logo-github"></ion-icon></button>
+        </div>
+
+        <div class="link-text">
+          ¿No tienes una cuenta? <a href="#" onclick="showForm('register')">Regístrate</a>
+        </div>
+      </form>
+
+      <!-- Formulario: Registro -->
+      <form class="form register-form">
+        <h2>Registrarse</h2>
+
+        <div class="input-box">
+          <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+          <input type="email" id="RegistrarCorreo" required>
+          <label>Correo electrónico</label>
+        </div>
+
+        <div class="input-box">
+          <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+          <input type="password" id="RegistrarContraseña" required>
+          <label>Contraseña</label>
+        </div>
+
+        <div class="input-box">
+          <span class="icon"><ion-icon name="lock-closed-outline"></ion-icon></span>
+          <input type="password" id="ComparacionDeContraseña" required>
+          <label>Confirmar contraseña</label>
+        </div>
+
+        <button type="submit" id="Registrarse">Registrar</button>
+
+        <div class="link-text">
+          ¿Ya tienes cuenta? <a href="#" onclick="showForm('login')">Inicia sesión</a>
+        </div>
+      </form>
+
+      <!-- Formulario: Recuperar contraseña -->
+      <form class="form recover-form">
+        <h2>Recuperar contraseña</h2>
+
+        <div class="input-box">
+          <span class="icon"><ion-icon name="mail-outline"></ion-icon></span>
+          <input type="email" id="CorreoDeRecuperacion" required>
+          <label>Correo electrónico</label>
+        </div>
+
+        <button type="submit" id="RecuperarContra">Enviar enlace</button>
+
+        <div class="link-text">
+          <a href="#" onclick="showForm('login')">Volver al inicio de sesión</a>
+        </div>
+      </form>
+
+      <!-- Vista: Usuario autenticado -->
+      <div class="form user-form">
+        <h2>Bienvenido</h2>
+
+        <div id="user-details">
+          <p id="user-name"></p>
+          <img id="user-pic" src="" alt="Foto de usuario">
+        </div>
+
+        <button id="logoutG">Cerrar Sesión</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+
+</body>
+</html>
